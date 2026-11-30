@@ -26,6 +26,14 @@ struct SupportCommands: Commands {
             Button("Request a Feature…") { open(.new, category: .feature) }
             Divider()
             Button("My Requests…") { open(.mine, category: nil) }
+            Divider()
+            // Works whenever the menu bar does — which it did during the 2026-11-30 freeze.
+            Button("Capture Freeze Report") { FreezeReport.capture() }
+            // For when even the menu bar is dead: paste into Terminal.app.
+            Button("Copy Freeze Command for Terminal") {
+                NSPasteboard.general.clearContents()
+                NSPasteboard.general.setString(FreezeReport.terminalCommand, forType: .string)
+            }
         }
     }
 
